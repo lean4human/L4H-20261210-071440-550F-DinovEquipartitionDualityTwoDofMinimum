@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071440-550F-DinovEquipartitionDualityTwoDofMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the minimum clause of Dinov's Equipartition Duality Conjecture 3.22(ii) for two degrees of freedom. Write $x=(q_1,p_1,q_2,p_2)$ and use the action–angle map $\\Psi_2$ obtained by applying\n$$\n\\Psi(\\theta,J)=(\\sqrt{2J}\\sin\\theta,\\sqrt{2J}\\cos\\theta)\n$$\nto each pair, with $\\theta\\in\\mathbb R/(2\\pi\\mathbb Z)$ and $J>0$. For a Cartesian density $H$, write $\\widetilde H=H\\circ\\Psi_2$, let $S(H)=-\\int H(x)\\log H(x)\\,dx$, and let $u_j(H)=\\sqrt{\\det\\Sigma_{jj}(H)}$, where $\\Sigma_{jj}(H)$ is the $(q_j,p_j)$ block of the covariance matrix under the law with density $H$.\n\nFor every entropy threshold $s\\in\\mathbb R$ and every joint action density $r$ on $(0,\\infty)^2$ that factors almost everywhere as $r_1(J_1)r_2(J_2)$ for probability densities $r_1,r_2$, consider any two admissible densities $F,G$ with common joint action marginal $r$ and $S(F),S(G)\\ge s$. Suppose $G$ is phase-equipartitioned, so $\\widetilde G=r(J_1,J_2)/(2\\pi)^2$ almost everywhere. Must $u_j(G)\\le u_j(F)$ hold for both $j=1,2$?",
+          "title": "Dinov’s Equipartition Duality Conjecture: uncertainty minimization for two degrees of freedom",
+          "value": "This instance tests whether phase equipartition minimizes each covariance area when the action distribution is held fixed and both states meet the same entropy threshold."
+        },
+        "zh": {
+          "statement": "考虑 Dinov 等分对偶猜想 3.22(ii) 中两个自由度的最小性断言。记 $x=(q_1,p_1,q_2,p_2)$，分别对两个自由度应用作用量–角度映射\n$$\n\\Psi(\\theta,J)=(\\sqrt{2J}\\sin\\theta,\\sqrt{2J}\\cos\\theta),\n\\qquad \\theta\\in\\mathbb R/(2\\pi\\mathbb Z),\\quad J>0,\n$$\n得到 $\\Psi_2$。对直角坐标下的密度 $H$，记 $\\widetilde H=H\\circ\\Psi_2$，定义熵 $S(H)=-\\int H(x)\\log H(x)\\,dx$，并令 $u_j(H)=\\sqrt{\\det\\Sigma_{jj}(H)}$，其中 $\\Sigma_{jj}(H)$ 是密度 $H$ 所定义的概率律的协方差矩阵中对应 $(q_j,p_j)$ 的块。\n\n任取熵下界 $s\\in\\mathbb R$ 和 $(0,\\infty)^2$ 上的作用量联合密度 $r$，其中 $r$ 几乎处处可分解为两个概率密度的乘积 $r_1(J_1)r_2(J_2)$。任取满足下列条件的密度 $F,G$，要求二者的作用量联合边缘密度均为 $r$，且 $S(F),S(G)\\ge s$。设 $G$ 是相位均分的比较态，即 $\\widetilde G=r(J_1,J_2)/(2\\pi)^2$ 几乎处处成立。是否必有 $u_j(G)\\le u_j(F)$ 对 $j=1,2$ 同时成立？",
+          "title": "Dinov 等分对偶猜想：两自由度情形下的逐自由度不确定度最小性",
+          "value": "此题检验在固定作用量分布、两态满足同一熵下界时，相位均分能否使两个自由度各自的协方差椭圆面积尺度达到最小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivo D. Dinov"
+        ],
+        "locator": "§3.5, Conjecture 3.22(ii), printed and PDF p. 13, specialized to two degrees of freedom and a product action marginal. Lemma 2.3 and Definition 2.4 (p. 4) give the action–angle map and phase equipartition. Theorem 3.16 (p. 10) defines the within-degree-of-freedom uncertainty.",
+        "path": "README.md",
+        "prior_credit": "Ivo D. Dinov posed the joint conjecture in arXiv:2607.07851v1. The TrureTuring team formalized a counterexample to its minimum clause at two degrees of freedom, with a product action marginal and both states satisfying the same entropy threshold. The counterexample violates both required comparisons and refutes the full joint conjecture.",
+        "revision": "5e37697e81c158b0dbf28735f83628ef9c5cd28c",
+        "sha256": "5f8bba0b9092fd93ed9902cb0dc310dc051e332addf58a892814cd6de815141d"
+      },
+      "state": "preparing",
+      "target_digest": "5f1740c387415b2ae64b577514ed184f0a99476e89c7be11c62886c4b653682b"
+    }
+  }
 }
