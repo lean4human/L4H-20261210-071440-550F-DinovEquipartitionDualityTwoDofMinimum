@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero action axis has zero reference measure and the coordinate origins are Lebesgue null on the Cartesian side. No inverse chart at the origin is required.",
+      "clause": "action-angle-map",
+      "conclusion": "The product map sends the two angle-action pairs to ((q₁,p₁),(q₂,p₂)) in source order.",
+      "definitions": "The Cartesian pair has the sine in its first coordinate and the cosine in its second coordinate. Prod.map applies the chart to the two ordered pairs.",
+      "dependencies": "The chart uses Real.Angle sine and cosine and Mathlib real square root. Lemma 2.3 gives its Cartesian measure correspondence.",
+      "hypotheses": "The domain uses quotient angles of period 2π. The action base measure restricts real Lebesgue measure to the open positive half-line.",
+      "nonvacuity": "Positive radii and arbitrary quotient angles produce Cartesian points with both pairs off the origin.",
+      "quantifiers": "The one-pair chart is used at each degree of freedom and on the full circle of angles and the positive action axis.",
+      "scope_and_credit": "Dinov Lemma 2.3 on p. 4 supplies the oriented one-pair chart. The target uses its product for n=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero density values are allowed. A full covariance that is singular or a coordinate with infinite second moment falls outside this certified class.",
+      "clause": "cartesian-states",
+      "conclusion": "Each admissible state supplies a finite actual covariance matrix with positive-definite 2-by-2 coordinate blocks.",
+      "definitions": "The law has density ENNReal.ofReal H with respect to Cartesian volume. Actual covariance uses the selected Cartesian coordinate functions under that law.",
+      "dependencies": "The proof obligation uses Mathlib Cartesian volume, withDensity, probability covariance, MemLp and matrix positive definiteness.",
+      "hypotheses": "Measurability, pointwise nonnegativity and probability mass one give a Cartesian density. MemLp at exponent 2 and PosDef encode the stated moment and covariance conditions.",
+      "nonvacuity": "The fixed upstream witness and its comparator satisfy unit mass, coordinate L² and full positive definiteness for both laws.",
+      "quantifiers": "The universal target requires dinovSourceState of F and of G independently. Each state is checked on all four Cartesian coordinates.",
+      "scope_and_credit": "Dinov Definition 2.4 and Theorem 3.16 motivate density states and actual covariance. Explicit integrability and positivity are conditions of this specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero density the product with log contributes zero. No probability mass on J=0 or choice of angle branch enters these identities.",
+      "clause": "pullback-entropy-and-transport",
+      "conclusion": "The common change of variables gives the same finite entropy on either side of the chart and carries the torus law to the stated Cartesian law.",
+      "definitions": "The pullback is H composed with the product chart. The full torus base is a product of two angle-action reference measures with angle mass 2π each.",
+      "dependencies": "Lemmas and definitions on p. 4 supply the measure and pullback. Lean uses Real.log, product and restricted measures, withDensity and Measure.map.",
+      "hypotheses": "Cartesian and pullback H log H are integrable under their reference measures. The stated pushforward identifies the two actual probability laws.",
+      "nonvacuity": "The fixed counterexample supplies both integrability checks, the entropy equality and the pushforward for each of its states.",
+      "quantifiers": "Both states satisfy Cartesian and torus entropy integrability, equality of integrals and the chart pushforward identity.",
+      "scope_and_credit": "Dinov supplies the measure-preserving action-angle dictionary. The Cartesian transport and entropy certificates here make that dictionary explicit for each admissible state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fiber identity is almost everywhere, so changes on a null set of action pairs cannot change this requirement or the action law.",
+      "clause": "joint-action-marginal",
+      "conclusion": "The two actual laws share the joint action distribution, as witnessed by the fiber integral and by both realizations of the action map.",
+      "definitions": "The torus projection keeps the two action coordinates. The radial map sends each Cartesian pair to half its squared radius. Both target the law with density r.",
+      "dependencies": "Definition 2.4 gives the one-angle marginal by angular integration and Lemma 2.3 gives the radial action relation. Lean uses product measures for the two-degree version.",
+      "hypotheses": "The target assumes measurable nonnegative unit-mass r, fiber integrability and integral r for each state, and all four stated pushforward equalities.",
+      "nonvacuity": "The upstream Fw and Fc have the same joint action density exp(−(J₁+J₂)) and satisfy both fiber and pushforward conditions.",
+      "quantifiers": "One common joint density r applies to both states. Each angular-integral identity holds for almost every action pair under the product of positive-axis measures.",
+      "scope_and_credit": "Conjecture 3.22 fixes the joint action marginal. Both actual-law equalities are explicit realization conditions for the registered Cartesian subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Where r vanishes the comparator pullback is zero almost everywhere on the corresponding fibers. The formula requires no division by r.",
+      "clause": "phase-uniform-product",
+      "conclusion": "G represents the phase-uniform product comparator for this prescribed joint action law.",
+      "definitions": "Angular length has mass 2π in each coordinate. Thus the phase-uniform comparator has joint torus density r divided by (2π)².",
+      "dependencies": "Definition 2.4 and Theorem 3.21(iii) give the one-angle uniform normalization. The product angle measure gives the square in two degrees of freedom.",
+      "hypotheses": "The joint action density factors almost everywhere into two normalized nonnegative action densities. The comparator has the specified pullback almost everywhere.",
+      "nonvacuity": "The witness uses two normalized exp(−J) action factors and a comparator with both uniform phase densities.",
+      "quantifiers": "For each universal r, the normalized one-action factors are existential. A universally quantified G is tested when it meets the comparator hypotheses.",
+      "scope_and_credit": "The product action law is a restriction of the Dinov conjecture to a class with an actual product comparator. F may have nonuniform or correlated phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold is permitted for either state. The implication has no witness requirement when no comparator meets a chosen threshold.",
+      "clause": "entropy-threshold",
+      "conclusion": "The uncertainty comparison is required conditional on both non-strict inequalities in the stated lower-bound direction.",
+      "definitions": "The entropy is the negative Cartesian integral of H log H. The equality of the Cartesian and pullback log integrals gives its torus interpretation.",
+      "dependencies": "The entropy sign follows the paper’s differential entropy convention, used in Lemma 3.1. Its chart invariance is explicitly certified in dinovSourceState.",
+      "hypotheses": "Each finite entropy meets the same lower threshold. This allows different entropy values for F and G.",
+      "nonvacuity": "The fixed result instantiates s=0 and supplies entW and entC, establishing the lower bound for the actual two states.",
+      "quantifiers": "The theorem ranges over every real threshold s and each admissible pair F,G with the common specified action law.",
+      "scope_and_credit": "Dinov Conjecture 3.22 specifies an entropy lower bound on the comparison class. The frozen statement instantiates that requirement at n=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Off-diagonal cross-degree entries are allowed. Positive definiteness excludes zero block determinants in the class at issue.",
+      "clause": "coordinate-uncertainty",
+      "conclusion": "The value is the area scale of the selected marginal covariance ellipse, including its within-pair covariance terms.",
+      "definitions": "The two entries of each coordinate pair index a principal covariance block. Its determinant is followed by the real square root.",
+      "dependencies": "Theorem 3.16 on p. 10 specifies the block determinant scale. Lean constructs the block from ProbabilityTheory.covariance and Matrix.det.",
+      "hypotheses": "Square integrability makes actual covariance meaningful and full covariance positive definiteness gives positive principal blocks.",
+      "nonvacuity": "The fixed witnesses have positive block determinants and strict comparisons computed for both degrees of freedom.",
+      "quantifiers": "The definition is evaluated for each state law and each Boolean degree of freedom, covering the two indexed blocks in the manuscript.",
+      "scope_and_credit": "Dinov defines u_j in Theorem 3.16. The frozen result uses that definition on two blocks of the actual four-coordinate covariance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal uncertainties are allowed by the minimum claim. A single strict reverse inequality for an admissible pair would negate the universal conclusion.",
+      "clause": "minimum-comparison",
+      "conclusion": "The registered proposition places the comparator G on the left of the non-strict inequality and asks it to minimize every block at once.",
+      "definitions": "False and true select the first and second Cartesian pair respectively. The uncertainty function reads the corresponding actual covariance block.",
+      "dependencies": "The proof obligation follows the wording of Conjecture 3.22(ii) and uses the uncertainty definition of Theorem 3.16.",
+      "hypotheses": "The comparison follows the common marginal, phase-uniform product comparator and both entropy threshold assumptions stated above it.",
+      "nonvacuity": "Upstream result supplies both strict reverse inequalities for one pair under every recorded hypothesis at threshold zero.",
+      "quantifiers": "The final universal Bool quantifier requires both comparisons for each admissible choice of s, r, F and G.",
+      "scope_and_credit": "Dinov posed the full joint conjecture. TrureTuring refutes this necessary two-degree instance of clause (ii), which suffices to refute the joint assertion as written.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3cb1a6cea8664b1820b9de285ab575fb5fdbca8119ff104d9cb7c05723e791c",
+  "repository": "lean4human/L4H-20261210-071440-550F-DinovEquipartitionDualityTwoDofMinimum",
+  "reviewer_operation": "site-review-NCF2WLbIksvQ9jE1Stelisn2Knq6PVODoCPgI7ixh0k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses cover the product action-angle map, the admissible Cartesian states, pullback entropy and transport, the shared action law, phase uniformity and factorization, the real entropy threshold, the actual coordinate uncertainty and both minimum comparisons. I compared the frozen statement and definitions on both sides with Dinov §3.5 Conjecture 3.22(ii), using p. 4 for the chart and phase law and p. 10 for the covariance block. The registered specialization assumes the comparator exists in the admissible class and fixes n=2 and a product action marginal. The other independent clauses of Conjecture 3.22 are outside that minimum question.",
+  "source_digest": "5f8bba0b9092fd93ed9902cb0dc310dc051e332addf58a892814cd6de815141d",
+  "target_id": "proposition"
+}
