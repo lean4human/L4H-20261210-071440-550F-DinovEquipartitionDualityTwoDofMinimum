@@ -24,6 +24,30 @@
           "value": "此题检验在固定作用量分布、两态满足同一熵下界时，相位均分能否使两个自由度各自的协方差椭圆面积尺度达到最小。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive action axis excludes zero. Almost-everywhere identities use the indicated product measures, and zero density contributes zero to the entropy integrals. Equality is allowed at the entropy threshold and in the comparison.",
+        "correspondence": {
+          "conclusion": "For both degrees of freedom, the uncertainty of the phase-uniform product comparator G is at most the corresponding uncertainty of F.",
+          "correspondence": "The paper assertion entails this instance. The two-degree product chart realizes the paper torus states and preserves their entropy, and the common action density is checked in both representations.",
+          "definitions": "Lemma 2.3 and Definition 2.4 on p. 4 fix the chart, its measure, and phase uniformity. Theorem 3.16 on p. 10 defines u_j through the determinant of the actual covariance block.",
+          "hypotheses": "The target fixes two degrees of freedom, uses a factored normalized action density, and requires the stated density, moment, entropy, marginal and transport certificates. Each state meets the same real entropy lower bound.",
+          "reviewer": "site-review-NCF2WLbIksvQ9jE1Stelisn2Knq6PVODoCPgI7ixh0k",
+          "scope": "This is the necessary two-degree instance of clause (ii). The paper also states entropy maximization, simultaneous saturation uniqueness, and fixed-point uniqueness in distinct clauses.",
+          "source_statement": "Dinov Conjecture 3.22(ii), §3.5 p. 13, says the phase-equipartitioned product state minimizes every within-DOF uncertainty among states with fixed joint action marginal and entropy at least s, when the comparator exists."
+        },
+        "dependencies": "The frozen target imports Mathlib definitions for circle measure, density and integration, covariance, and determinants. The separate proof submission binds the fixed TrureTuring refutation declaration.",
+        "domains": "The Cartesian law is on two ordered real coordinate pairs. The angle base is the quotient circle of period 2π with angular length, and each action measure is Lebesgue restricted to positive actions.",
+        "evidence": {
+          "audit_sha256": "04f04ce8510dc685789fb174e22267b66be0549e649bc46f6f3bf8ac60480965",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3cb1a6cea8664b1820b9de285ab575fb5fdbca8119ff104d9cb7c05723e791c"
+        },
+        "nonvacuity": "The archived refutation instantiates threshold zero and a factored exponential joint action marginal with admissible Cartesian states on both sides. Its fixed declaration certifies both reverse strict inequalities.",
+        "preparer": "site-publication-5e37697e81c158b0dbf28735f83628ef9c5cd28c",
+        "reviewer": "site-review-NCF2WLbIksvQ9jE1Stelisn2Knq6PVODoCPgI7ixh0k",
+        "source_sha256": "5f8bba0b9092fd93ed9902cb0dc310dc051e332addf58a892814cd6de815141d",
+        "target_digest": "5f1740c387415b2ae64b577514ed184f0a99476e89c7be11c62886c4b653682b"
+      },
       "source": {
         "authors": [
           "Ivo D. Dinov"
@@ -34,7 +58,7 @@
         "revision": "5e37697e81c158b0dbf28735f83628ef9c5cd28c",
         "sha256": "5f8bba0b9092fd93ed9902cb0dc310dc051e332addf58a892814cd6de815141d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f1740c387415b2ae64b577514ed184f0a99476e89c7be11c62886c4b653682b"
     }
   }
