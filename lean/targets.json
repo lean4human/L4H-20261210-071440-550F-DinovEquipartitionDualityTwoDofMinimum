@@ -31,11 +31,11 @@
         "locator": "§3.5, Conjecture 3.22(ii), printed and PDF p. 13, specialized to two degrees of freedom and a product action marginal. Lemma 2.3 and Definition 2.4 (p. 4) give the action–angle map and phase equipartition. Theorem 3.16 (p. 10) defines the within-degree-of-freedom uncertainty.",
         "path": "README.md",
         "prior_credit": "Ivo D. Dinov posed the joint conjecture in arXiv:2607.07851v1. The TrureTuring team formalized a counterexample to its minimum clause at two degrees of freedom, with a product action marginal and both states satisfying the same entropy threshold. The counterexample violates both required comparisons and refutes the full joint conjecture.",
-        "revision": "5e37697e81c158b0dbf28735f83628ef9c5cd28c",
-        "sha256": "5f8bba0b9092fd93ed9902cb0dc310dc051e332addf58a892814cd6de815141d"
+        "revision": "703751168c6c58a4bcee0da38d93635f74c16dd1",
+        "sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35"
       },
       "state": "preparing",
-      "target_digest": "5f1740c387415b2ae64b577514ed184f0a99476e89c7be11c62886c4b653682b"
+      "target_digest": "c05250feb63a807e6b63bd8cf5bbd381d7c59584fd48edbd2884437196a6078c"
     }
   }
 }
