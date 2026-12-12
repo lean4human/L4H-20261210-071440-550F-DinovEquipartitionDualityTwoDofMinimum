@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $x=(q_1,p_1,q_2,p_2)$ and use the action–angle map $\\Psi_2$ obtained by applying\n$$\n\\Psi(\\theta,J)=(\\sqrt{2J}\\sin\\theta,\\sqrt{2J}\\cos\\theta)\n$$\nto each pair, with $\\theta\\in\\mathbb R/(2\\pi\\mathbb Z)$ and $J>0$.",
+      "id": "action-angle-map",
+      "lean_fragment": "  (sqrt (2 * z.2) * z.1.sin, sqrt (2 * z.2) * z.1.cos)\n\nnoncomputable def dinovPsiA2 : DinovTorusTwo → DinovCartesianTwo :=\n  Prod.map dinovPsiA dinovPsiA",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $H=F,G$, the function $H$ is measurable and nonnegative and has integral one with respect to Cartesian Lebesgue measure. Its four coordinates are square integrable under the law with density $H$, and the full covariance matrix is positive definite.",
+      "id": "cartesian-states",
+      "lean_fragment": "  Measurable F ∧ (∀ x, 0 ≤ F x) ∧ IsProbabilityMeasure (dinovCartesianLaw F) ∧\n    Integrable (fun x => F x * log (F x)) volume ∧\n    (∀ i, MemLp (dinovActualCoordinate i) 2 (dinovCartesianLaw F)) ∧\n    (dinovActualCovariance (dinovCartesianLaw F)).PosDef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $H\\log H$ and $\\widetilde H\\log\\widetilde H$ are integrable and their integrals agree, with $0\\log 0=0$. The torus density uses the product of angular length measures of mass $2\\pi$ and Lebesgue measures on the positive action axes. The torus law with density $\\widetilde H$ pushes forward under $\\Psi_2$ to the Cartesian law with density $H$.",
+      "id": "pullback-entropy-and-transport",
+      "lean_fragment": "    Integrable (fun z => dinovSourcePullback F z * log (dinovSourcePullback F z))\n      dinovTorusFullBase ∧\n    (∫ z, dinovSourcePullback F z * log (dinovSourcePullback F z) ∂dinovTorusFullBase) =\n      (∫ x, F x * log (F x)) ∧\n    Measure.map dinovPsiA2 (dinovSourceTorusLaw F) = dinovCartesianLaw F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For almost every positive action pair, the angular fiber of $\\widetilde H$ is integrable and its integral is $r(J_1,J_2)$. For both states, the action projection on the torus and the Cartesian radial action map $J_j=(q_j^2+p_j^2)/2$ each push the corresponding law forward to the law with density $r$.",
+      "id": "joint-action-marginal",
+      "lean_fragment": "def dinovCommonActionMarginal (F G : DinovCartesianTwo → ℝ) (r : (ℝ × ℝ) → ℝ) : Prop :=\n  (∀ᵐ J ∂dinovAction.prod dinovAction,\n    Integrable (fun ts : Real.Angle × Real.Angle => dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) volume ∧\n    (∫ ts : Real.Angle × Real.Angle, dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) = r J) ∧\n  (∀ᵐ J ∂dinovAction.prod dinovAction,\n    Integrable (fun ts : Real.Angle × Real.Angle => dinovSourcePullback G ((ts.1, J.1), (ts.2, J.2))) volume ∧\n    (∫ ts : Real.Angle × Real.Angle, dinovSourcePullback G ((ts.1, J.1), (ts.2, J.2))) = r J) ∧\n  Measure.map dinovActionProjection (dinovSourceTorusLaw F) = dinovActionLaw r ∧\n  Measure.map dinovActionProjection (dinovSourceTorusLaw G) = dinovActionLaw r ∧\n  Measure.map dinovRadialAction (dinovCartesianLaw F) = dinovActionLaw r ∧\n  Measure.map dinovRadialAction (dinovCartesianLaw G) = dinovActionLaw r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every joint action density $r$ on $(0,\\infty)^2$ that factors almost everywhere as $r_1(J_1)r_2(J_2)$ for probability densities $r_1,r_2$, consider any two admissible densities $F,G$ with common joint action marginal $r$ and $S(F),S(G)\\ge s$. Suppose $G$ is phase-equipartitioned, so $\\widetilde G=r(J_1,J_2)/(2\\pi)^2$ almost everywhere.",
+      "id": "phase-uniform-product",
+      "lean_fragment": "  (dinovSourcePullback G =ᵐ[dinovTorusFullBase] fun z => r (dinovActionProjection z) / (2 * π)^2) ∧\n    ∃ r₀ r₁ : ℝ → ℝ, dinovOneActionDensity r₀ ∧ dinovOneActionDensity r₁ ∧\n      (r =ᵐ[dinovAction.prod dinovAction] fun J => r₀ J.1 * r₁ J.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every entropy threshold $s\\in\\mathbb R$ and every joint action density $r$ on $(0,\\infty)^2$ that factors almost everywhere as $r_1(J_1)r_2(J_2)$ for probability densities $r_1,r_2$, consider any two admissible densities $F,G$ with common joint action marginal $r$ and $S(F),S(G)\\ge s$.",
+      "id": "entropy-threshold",
+      "lean_fragment": "    s ≤ dinovSourceEntropy F → s ≤ dinovSourceEntropy G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $u_j(H)=\\sqrt{\\det\\Sigma_{jj}(H)}$, where $\\Sigma_{jj}(H)$ is the $(q_j,p_j)$ block of the covariance matrix under the law with density $H$.",
+      "id": "coordinate-uncertainty",
+      "lean_fragment": "  sqrt (Matrix.det\n    !![dinovActualCovariance μ (j, false) (j, false), dinovActualCovariance μ (j, false) (j, true);\n       dinovActualCovariance μ (j, true) (j, false), dinovActualCovariance μ (j, true) (j, true)])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $u_j(G)\\le u_j(F)$ hold for both $j=1,2$?",
+      "id": "minimum-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (s : ℝ) (r : (ℝ × ℝ) → ℝ) (F G : DinovCartesianTwo → ℝ),\n    dinovActionDensity r → dinovSourceState F → dinovSourceState G →\n    dinovCommonActionMarginal F G r → dinovPhaseUniformProduct G r →\n    s ≤ dinovSourceEntropy F → s ≤ dinovSourceEntropy G →\n    ∀ j : Bool, dinovSourceUncertainty G j ≤ dinovSourceUncertainty F j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The torus density uses the product of angular length measures of mass $2\\pi$ and Lebesgue measures on the positive action axes.",
+      "id": "angle-and-action-reference-measure",
+      "lean_fragment": "noncomputable local instance dinovAngleMeasureSpace : MeasureSpace Real.Angle :=\n  @AddCircle.measureSpace (2 * π) ⟨by positivity⟩\n\nnoncomputable def dinovAction : Measure ℝ := volume.restrict (Ioi (0 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $S(H)=-\\int H(x)\\log H(x)\\,dx$",
+      "id": "differential-entropy",
+      "lean_fragment": "noncomputable def dinovSourceEntropy (F : DinovCartesianTwo → ℝ) : ℝ :=\n  -(∫ x, F x * log (F x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-703751168c6c58a4bcee0da38d93635f74c16dd1",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition makes the Cartesian and torus realizations explicit for two degrees of freedom with a product action marginal, and compares the two covariance scales individually.",
+      "credit": "Ivo D. Dinov posed the minimum clause in his equipartition duality conjecture. Trureturing subsequently formalized a counterexample whose states share the action distribution and meet the same entropy floor.",
+      "motivation": "With the action distribution and an entropy floor fixed, Dinov asks whether a uniform phase makes the covariance area scale smallest in every degree of freedom.",
+      "statement": "Consider the minimum clause of Dinov's Equipartition Duality Conjecture 3.22(ii) for two degrees of freedom. Write $x=(q_1,p_1,q_2,p_2)$ and use the action–angle map $\\Psi_2$ obtained by applying\n$$\n\\Psi(\\theta,J)=(\\sqrt{2J}\\sin\\theta,\\sqrt{2J}\\cos\\theta)\n$$\nto each pair, with $\\theta\\in\\mathbb R/(2\\pi\\mathbb Z)$ and $J>0$. For a Cartesian density $H$, write $\\widetilde H=H\\circ\\Psi_2$, let $S(H)=-\\int H(x)\\log H(x)\\,dx$, and let $u_j(H)=\\sqrt{\\det\\Sigma_{jj}(H)}$, where $\\Sigma_{jj}(H)$ is the $(q_j,p_j)$ block of the covariance matrix under the law with density $H$.\n\nFor every entropy threshold $s\\in\\mathbb R$ and every joint action density $r$ on $(0,\\infty)^2$ that factors almost everywhere as $r_1(J_1)r_2(J_2)$ for probability densities $r_1,r_2$, consider any two admissible densities $F,G$ with common joint action marginal $r$ and $S(F),S(G)\\ge s$. Suppose $G$ is phase-equipartitioned, so $\\widetilde G=r(J_1,J_2)/(2\\pi)^2$ almost everywhere. Must $u_j(G)\\le u_j(F)$ hold for both $j=1,2$?",
+      "title": "Dinov’s Equipartition Duality Conjecture: uncertainty minimization for two degrees of freedom"
+    },
+    "zh": {
+      "contribution": "登记命题取两个自由度且联合作用量边缘可分解的情形，明确写出直角坐标与环面坐标下的概率律，并逐个自由度比较协方差椭圆面积尺度。",
+      "credit": "Ivo D. Dinov 在等分对偶猜想中提出最小性断言。Trureturing 团队随后形式化了一个反例，其中两态具有相同的联合作用量分布并满足同一个熵下界。",
+      "motivation": "给定联合作用量分布和共同熵下界，Dinov 追问让相位均匀分布能否使每个自由度的协方差椭圆面积尺度最小。",
+      "statement": "考虑 Dinov 等分对偶猜想 3.22(ii) 中两个自由度的最小性断言。记 $x=(q_1,p_1,q_2,p_2)$，分别对两个自由度应用作用量–角度映射\n$$\n\\Psi(\\theta,J)=(\\sqrt{2J}\\sin\\theta,\\sqrt{2J}\\cos\\theta),\n\\qquad \\theta\\in\\mathbb R/(2\\pi\\mathbb Z),\\quad J>0,\n$$\n得到 $\\Psi_2$。对直角坐标下的密度 $H$，记 $\\widetilde H=H\\circ\\Psi_2$，定义熵 $S(H)=-\\int H(x)\\log H(x)\\,dx$，并令 $u_j(H)=\\sqrt{\\det\\Sigma_{jj}(H)}$，其中 $\\Sigma_{jj}(H)$ 是密度 $H$ 所定义的概率律的协方差矩阵中对应 $(q_j,p_j)$ 的块。\n\n任取熵下界 $s\\in\\mathbb R$ 和 $(0,\\infty)^2$ 上的作用量联合密度 $r$，其中 $r$ 几乎处处可分解为两个概率密度的乘积 $r_1(J_1)r_2(J_2)$。任取满足下列条件的密度 $F,G$，要求二者的作用量联合边缘密度均为 $r$，且 $S(F),S(G)\\ge s$。设 $G$ 是相位均分的比较态，即 $\\widetilde G=r(J_1,J_2)/(2\\pi)^2$ 几乎处处成立。是否必有 $u_j(G)\\le u_j(F)$ 对 $j=1,2$ 同时成立？",
+      "title": "Dinov 等分对偶猜想：两自由度情形下的逐自由度不确定度最小性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071440-550F-DinovEquipartitionDualityTwoDofMinimum",
+  "review_scope": {
+    "boundary_cases": "The positive-action chart excludes null Cartesian coordinate sets. The entropy convention permits zero density values and the two comparisons allow equality.",
+    "correspondence": {
+      "conclusion": "The uncertainty of the phase-uniform comparator is at most the uncertainty of the other state for each of the two degrees of freedom.",
+      "correspondence": "The paired anchors cover the chart, admissibility, entropy and law transport, action marginals, product comparator, shared floor, covariance and the two inequalities.",
+      "definitions": "Lemma 2.3 and Definition 2.4 give the action–angle realization and conditional phase uniformity. Theorem 3.16 gives the determinant formula for the actual covariance area scale.",
+      "hypotheses": "Both realized states have the same joint action marginal and meet the same entropy floor. The comparator has uniform phases and the common action density factors into probability densities.",
+      "reviewer": "site-review-EZKgjd3YRxSWlFOVsu9Rjj-uI98944_TDFVtUfpJMYI",
+      "scope": "The quantified comparison covers the minimum clause in two degrees with product actions. The source separately asks about entropy maximization, saturation uniqueness and the semigroup fixed point.",
+      "source_statement": "The target takes the two-degree case with a product action marginal of the explicit minimum assertion in Dinov’s Conjecture 3.22, section 3.5, page 13."
+    },
+    "dependencies": "The target uses Mathlib density measures, angle-circle measures, integrals, covariance and matrix determinants. A separate proof file cites the fixed upstream refutation.",
+    "domains": "The Cartesian domain has two real coordinate pairs. Each torus angle has full-turn length and each action is positive. The threshold is real.",
+    "nonvacuity": "The archived refutation supplies two admissible states with common product exponential actions and entropy at least zero including the phase-uniform comparator.",
+    "preparer": "site-publication-703751168c6c58a4bcee0da38d93635f74c16dd1",
+    "reviewer": "site-review-EZKgjd3YRxSWlFOVsu9Rjj-uI98944_TDFVtUfpJMYI",
+    "source_sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35",
+    "target_digest": "c05250feb63a807e6b63bd8cf5bbd381d7c59584fd48edbd2884437196a6078c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivo D. Dinov"
+    ],
+    "locator": "§3.5, Conjecture 3.22(ii), printed and PDF p. 13, specialized to two degrees of freedom and a product action marginal. Lemma 2.3 and Definition 2.4 (p. 4) give the action–angle map and phase equipartition. Theorem 3.16 (p. 10) defines the within-degree-of-freedom uncertainty.",
+    "path": "README.md",
+    "prior_credit": "Ivo D. Dinov posed the joint conjecture in arXiv:2607.07851v1. The TrureTuring team formalized a counterexample to its minimum clause at two degrees of freedom, with a product action marginal and both states satisfying the same entropy threshold. The counterexample violates both required comparisons and refutes the full joint conjecture.",
+    "revision": "703751168c6c58a4bcee0da38d93635f74c16dd1",
+    "sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35"
+  },
+  "source_digest": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35",
+  "sources": {
+    "README.md": {
+      "sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Instances.AddCircle.Real\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.MeasureTheory.Function.L2Space\nimport Mathlib.Analysis.Real.Pi.Bounds\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.MeasureTheory.Integral.Prod\nimport Mathlib.Probability.Moments.Covariance\nimport Mathlib.Tactic.Positivity\n\nopen Real MeasureTheory Set\nopen scoped ENNReal\n\nabbrev DinovTorusOne := Real.Angle × ℝ\nabbrev DinovTorusTwo := DinovTorusOne × DinovTorusOne\nabbrev DinovCartesianTwo := (ℝ × ℝ) × (ℝ × ℝ)\n\nnoncomputable local instance dinovAngleMeasureSpace : MeasureSpace Real.Angle :=\n  @AddCircle.measureSpace (2 * π) ⟨by positivity⟩\n\nnoncomputable def dinovAction : Measure ℝ := volume.restrict (Ioi (0 : ℝ))\n\nnoncomputable def dinovR2 (x : ℝ × ℝ) : ℝ := x.1^2 + x.2^2\n\ndef dinovActualCoordinate (i : Bool × Bool) (x : DinovCartesianTwo) : ℝ :=\n  if i.2 then (if i.1 then x.2 else x.1).2 else (if i.1 then x.2 else x.1).1\n\nnoncomputable def dinovActualCovariance (μ : Measure DinovCartesianTwo) :\n    Matrix (Bool × Bool) (Bool × Bool) ℝ :=\n  fun i k => ProbabilityTheory.covariance (dinovActualCoordinate i) (dinovActualCoordinate k) μ\n\nnoncomputable def dinovActualUncertainty (μ : Measure DinovCartesianTwo) (j : Bool) : ℝ :=\n  sqrt (Matrix.det\n    !![dinovActualCovariance μ (j, false) (j, false), dinovActualCovariance μ (j, false) (j, true);\n       dinovActualCovariance μ (j, true) (j, false), dinovActualCovariance μ (j, true) (j, true)])\n\nnoncomputable def dinovTorusBase : Measure DinovTorusOne :=\n  (volume : Measure Real.Angle).prod dinovAction\n\nnoncomputable def dinovTorusFullBase : Measure DinovTorusTwo :=\n  dinovTorusBase.prod dinovTorusBase\n\nnoncomputable def dinovPsiA (z : DinovTorusOne) : ℝ × ℝ :=\n  (sqrt (2 * z.2) * z.1.sin, sqrt (2 * z.2) * z.1.cos)\n\nnoncomputable def dinovPsiA2 : DinovTorusTwo → DinovCartesianTwo :=\n  Prod.map dinovPsiA dinovPsiA\n\ndef dinovActionProjection (z : DinovTorusTwo) : ℝ × ℝ :=\n  (z.1.2, z.2.2)\n\nnoncomputable def dinovRadialAction (x : DinovCartesianTwo) : ℝ × ℝ :=\n  (dinovR2 x.1 / 2, dinovR2 x.2 / 2)\n\nnoncomputable def dinovCartesianLaw (F : DinovCartesianTwo → ℝ) : Measure DinovCartesianTwo :=\n  volume.withDensity (fun x => ENNReal.ofReal (F x))\n\nnoncomputable def dinovSourcePullback (F : DinovCartesianTwo → ℝ) (z : DinovTorusTwo) : ℝ :=\n  F (dinovPsiA2 z)\n\nnoncomputable def dinovSourceTorusLaw (F : DinovCartesianTwo → ℝ) : Measure DinovTorusTwo :=\n  dinovTorusFullBase.withDensity (fun z => ENNReal.ofReal (dinovSourcePullback F z))\n\nnoncomputable def dinovSourceEntropy (F : DinovCartesianTwo → ℝ) : ℝ :=\n  -(∫ x, F x * log (F x))\n\nnoncomputable def dinovSourceUncertainty (F : DinovCartesianTwo → ℝ) (j : Bool) : ℝ :=\n  dinovActualUncertainty (dinovCartesianLaw F) j\n\ndef dinovActionDensity (r : (ℝ × ℝ) → ℝ) : Prop :=\n  Measurable r ∧ (∀ J, 0 ≤ r J) ∧\n    (∫⁻ J, ENNReal.ofReal (r J) ∂dinovAction.prod dinovAction) = 1\n\ndef dinovOneActionDensity (r : ℝ → ℝ) : Prop :=\n  Measurable r ∧ (∀ J, 0 ≤ r J) ∧ (∫⁻ J, ENNReal.ofReal (r J) ∂dinovAction) = 1\n\nnoncomputable def dinovActionLaw (r : (ℝ × ℝ) → ℝ) : Measure (ℝ × ℝ) :=\n  (dinovAction.prod dinovAction).withDensity (fun J => ENNReal.ofReal (r J))\n\ndef dinovSourceState (F : DinovCartesianTwo → ℝ) : Prop :=\n  Measurable F ∧ (∀ x, 0 ≤ F x) ∧ IsProbabilityMeasure (dinovCartesianLaw F) ∧\n    Integrable (fun x => F x * log (F x)) volume ∧\n    (∀ i, MemLp (dinovActualCoordinate i) 2 (dinovCartesianLaw F)) ∧\n    (dinovActualCovariance (dinovCartesianLaw F)).PosDef ∧\n    Integrable (fun z => dinovSourcePullback F z * log (dinovSourcePullback F z))\n      dinovTorusFullBase ∧\n    (∫ z, dinovSourcePullback F z * log (dinovSourcePullback F z) ∂dinovTorusFullBase) =\n      (∫ x, F x * log (F x)) ∧\n    Measure.map dinovPsiA2 (dinovSourceTorusLaw F) = dinovCartesianLaw F\n\ndef dinovCommonActionMarginal (F G : DinovCartesianTwo → ℝ) (r : (ℝ × ℝ) → ℝ) : Prop :=\n  (∀ᵐ J ∂dinovAction.prod dinovAction,\n    Integrable (fun ts : Real.Angle × Real.Angle => dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) volume ∧\n    (∫ ts : Real.Angle × Real.Angle, dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) = r J) ∧\n  (∀ᵐ J ∂dinovAction.prod dinovAction,\n    Integrable (fun ts : Real.Angle × Real.Angle => dinovSourcePullback G ((ts.1, J.1), (ts.2, J.2))) volume ∧\n    (∫ ts : Real.Angle × Real.Angle, dinovSourcePullback G ((ts.1, J.1), (ts.2, J.2))) = r J) ∧\n  Measure.map dinovActionProjection (dinovSourceTorusLaw F) = dinovActionLaw r ∧\n  Measure.map dinovActionProjection (dinovSourceTorusLaw G) = dinovActionLaw r ∧\n  Measure.map dinovRadialAction (dinovCartesianLaw F) = dinovActionLaw r ∧\n  Measure.map dinovRadialAction (dinovCartesianLaw G) = dinovActionLaw r\n\ndef dinovPhaseUniformProduct (G : DinovCartesianTwo → ℝ) (r : (ℝ × ℝ) → ℝ) : Prop :=\n  (dinovSourcePullback G =ᵐ[dinovTorusFullBase] fun z => r (dinovActionProjection z) / (2 * π)^2) ∧\n    ∃ r₀ r₁ : ℝ → ℝ, dinovOneActionDensity r₀ ∧ dinovOneActionDensity r₁ ∧\n      (r =ᵐ[dinovAction.prod dinovAction] fun J => r₀ J.1 * r₁ J.2)\n\n/-- The minimum clause of Dinov's Conjecture 3.22(ii) for two degrees of freedom. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s : ℝ) (r : (ℝ × ℝ) → ℝ) (F G : DinovCartesianTwo → ℝ),\n    dinovActionDensity r → dinovSourceState F → dinovSourceState G →\n    dinovCommonActionMarginal F G r → dinovPhaseUniformProduct G r →\n    s ≤ dinovSourceEntropy F → s ≤ dinovSourceEntropy G →\n    ∀ j : Bool, dinovSourceUncertainty G j ≤ dinovSourceUncertainty F j\n",
+    "state": "preparing",
+    "target_digest": "c05250feb63a807e6b63bd8cf5bbd381d7c59584fd48edbd2884437196a6078c"
+  },
+  "target_id": "proposition"
+}
