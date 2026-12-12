@@ -16,7 +16,7 @@ abbrev DinovTorusOne := Real.Angle × ℝ
 abbrev DinovTorusTwo := DinovTorusOne × DinovTorusOne
 abbrev DinovCartesianTwo := (ℝ × ℝ) × (ℝ × ℝ)
 
-noncomputable def dinovAngleMeasureSpace : MeasureSpace Real.Angle :=
+noncomputable local instance dinovAngleMeasureSpace : MeasureSpace Real.Angle :=
   @AddCircle.measureSpace (2 * π) ⟨by positivity⟩
 
 noncomputable def dinovAction : Measure ℝ := volume.restrict (Ioi (0 : ℝ))
@@ -36,7 +36,6 @@ noncomputable def dinovActualUncertainty (μ : Measure DinovCartesianTwo) (j : B
        dinovActualCovariance μ (j, true) (j, false), dinovActualCovariance μ (j, true) (j, true)])
 
 noncomputable def dinovTorusBase : Measure DinovTorusOne :=
-  letI : MeasureSpace Real.Angle := dinovAngleMeasureSpace
   (volume : Measure Real.Angle).prod dinovAction
 
 noncomputable def dinovTorusFullBase : Measure DinovTorusTwo :=
@@ -57,7 +56,7 @@ noncomputable def dinovRadialAction (x : DinovCartesianTwo) : ℝ × ℝ :=
 noncomputable def dinovCartesianLaw (F : DinovCartesianTwo → ℝ) : Measure DinovCartesianTwo :=
   volume.withDensity (fun x => ENNReal.ofReal (F x))
 
-def dinovSourcePullback (F : DinovCartesianTwo → ℝ) (z : DinovTorusTwo) : ℝ :=
+noncomputable def dinovSourcePullback (F : DinovCartesianTwo → ℝ) (z : DinovTorusTwo) : ℝ :=
   F (dinovPsiA2 z)
 
 noncomputable def dinovSourceTorusLaw (F : DinovCartesianTwo → ℝ) : Measure DinovTorusTwo :=
@@ -91,7 +90,6 @@ def dinovSourceState (F : DinovCartesianTwo → ℝ) : Prop :=
     Measure.map dinovPsiA2 (dinovSourceTorusLaw F) = dinovCartesianLaw F
 
 def dinovCommonActionMarginal (F G : DinovCartesianTwo → ℝ) (r : (ℝ × ℝ) → ℝ) : Prop :=
-  letI : MeasureSpace Real.Angle := dinovAngleMeasureSpace
   (∀ᵐ J ∂dinovAction.prod dinovAction,
     Integrable (fun ts : Real.Angle × Real.Angle => dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) volume ∧
     (∫ ts : Real.Angle × Real.Angle, dinovSourcePullback F ((ts.1, J.1), (ts.2, J.2))) = r J) ∧
