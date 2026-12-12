@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The excluded zero-action sets have Cartesian Lebesgue measure zero.",
+      "clause": "action-angle-map",
+      "conclusion": "The two chart applications yield the actual Cartesian coordinates used for covariance.",
+      "definitions": "The first coordinate uses sine and the second uses cosine, each scaled by the square root of twice the action.",
+      "dependencies": "Lemma 2.3 gives the chart and unsigned measure preservation. Problem 3.18 applies the chart to each degree.",
+      "hypotheses": "Angles are taken modulo a full turn. The action measure is restricted to positive reals.",
+      "nonvacuity": "The fixed counterexample uses this chart for both states on positive actions.",
+      "quantifiers": "Apply the same chart to each of the two ordered phase and action pairs.",
+      "scope_and_credit": "This is Dinov’s chart in the measure-theoretic two-degree specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A density may vanish. The stated Cartesian realization requires positive-definite covariance.",
+      "clause": "cartesian-states",
+      "conclusion": "The state conditions yield finite covariance entries and positive determinants of the two principal blocks.",
+      "definitions": "The Cartesian law is Lebesgue measure weighted by the density. Its coordinates are the four position and momentum functions.",
+      "dependencies": "Definition 2.4 gives the density framework. Theorem 3.16 specifies finite covariance and positive definiteness.",
+      "hypotheses": "Each density is measurable and nonnegative and has unit mass. The four coordinates have finite second moments, and the full covariance is positive definite.",
+      "nonvacuity": "The archived witness certifies both probability laws and their positive-definite covariances.",
+      "quantifiers": "The state predicate is required separately for each of the two universally quantified densities.",
+      "scope_and_credit": "These are explicit realization conditions in the necessary specialization of Dinov’s minimum clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero density contributes zero to the integral. Zero-action fibers carry no torus reference mass.",
+      "clause": "pullback-entropy-and-transport",
+      "conclusion": "The two integrals agree and the torus law pushes forward to the corresponding Cartesian density law.",
+      "definitions": "The torus density is the chart pullback. Its reference measure multiplies two angle lengths of mass two pi and two positive-action measures.",
+      "dependencies": "Lemma 2.3 and Definition 2.4 give the reference measure and pullback. Lemma 3.1 uses the differential-entropy convention.",
+      "hypotheses": "Both density-log-density integrands are integrable. The Cartesian entropy is the negative of the Cartesian integral.",
+      "nonvacuity": "The fixed counterexample certifies integrable entropy and Cartesian transport for both states.",
+      "quantifiers": "Each state satisfies its own integrability, equality of the two entropy integrals, and law transport.",
+      "scope_and_credit": "The frozen realization conditions make the coordinate agreement explicit for Dinov’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fiber assertion permits exceptional action pairs of measure zero as well as vanishing action densities.",
+      "clause": "joint-action-marginal",
+      "conclusion": "The states are compared at one identical joint action law in the source’s action variables.",
+      "definitions": "The torus projection takes the two action coordinates. The Cartesian radial map takes half the squared radius in each pair.",
+      "dependencies": "Definition 2.4 gives the angular fiber marginal. Lemma 2.3 yields the radial inverse action.",
+      "hypotheses": "The angular fibers are integrable almost everywhere. Both torus projections and both Cartesian radial maps produce the specified law.",
+      "nonvacuity": "The cited witness and its comparator have the same product of two unit exponential action densities.",
+      "quantifiers": "One joint action density applies to both states, and the angle-fiber identities hold for almost every positive action pair.",
+      "scope_and_credit": "The fixed action law belongs to Dinov’s minimum clause and is stated at each realization in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density identity holds almost everywhere, including vanishing marginal fibers without a conditional division by zero.",
+      "clause": "phase-uniform-product",
+      "conclusion": "The same comparator satisfies the joint action and entropy constraints and has the stated phase-equipartitioned product density.",
+      "definitions": "The comparator assigns uniform measure to its phases conditional on the actions. Its joint torus density divides the action density by the product of the two angular lengths.",
+      "dependencies": "Definition 2.4 gives the conditional uniformity. Theorem 3.21 gives the one-angle normalization.",
+      "hypotheses": "The joint density and its two factors are measurable and nonnegative with unit mass under their action reference measures.",
+      "nonvacuity": "The fixed proof chooses exponential action factors and a comparator with uniformly distributed phases.",
+      "quantifiers": "The joint density is universally quantified, and two one-dimensional probability densities existentially witness its factorization.",
+      "scope_and_credit": "Product action marginals are the explicit restriction in the registered two-degree case of Dinov’s clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold is permitted for either state. The comparison is conditional on a feasible pair.",
+      "clause": "entropy-threshold",
+      "conclusion": "The resulting pointwise covariance comparisons concern states in the same entropy-constrained class.",
+      "definitions": "The same threshold is compared to the finite differential entropy of each state.",
+      "dependencies": "Conjecture 3.22 fixes the entropy value and uses an at-least constraint. The target states it with the Cartesian entropy.",
+      "hypotheses": "Both states independently meet the shared weak entropy bound along with their other admissibility conditions.",
+      "nonvacuity": "The fixed proof certifies that both states have entropy at least zero.",
+      "quantifiers": "The real threshold, joint action density, and both state densities are universally quantified.",
+      "scope_and_credit": "Dinov posed the comparison for a fixed real floor. The choice of zero belongs to Trureturing’s counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive definiteness of the full covariance gives positive principal determinants and real positive area scales.",
+      "clause": "coordinate-uncertainty",
+      "conclusion": "The selected block retains both variances and the covariance of position with momentum for that degree.",
+      "definitions": "The uncertainty is the square root of the determinant of the corresponding principal two-by-two block of the actual covariance matrix.",
+      "dependencies": "Theorem 3.16 defines the area scale. The formalization uses the probability covariance of the actual coordinates.",
+      "hypotheses": "The four coordinates are square integrable under the density law, and the complete covariance is positive definite.",
+      "nonvacuity": "The fixed witness has finite positive covariance uncertainty in both degrees for each state.",
+      "quantifiers": "The first Boolean selects the degree of freedom and the second the component of its coordinate pair.",
+      "scope_and_credit": "This is Dinov’s within-degree uncertainty. The target compares it at a fixed action marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. A strict comparison in the opposite direction in either degree suffices to disprove the proposition.",
+      "clause": "minimum-comparison",
+      "conclusion": "The comparator’s uncertainty is at most the competing state’s uncertainty for each degree separately.",
+      "definitions": "Each uncertainty is taken under its own state law. The phase-uniform state is the comparator.",
+      "dependencies": "Theorem 3.16 supplies the uncertainty, and Conjecture 3.22 clause two supplies the direction and the universal comparison.",
+      "hypotheses": "The same joint action and entropy conditions apply to both states, and the comparator satisfies phase uniformity with product actions.",
+      "nonvacuity": "One admissible pair in the fixed refutation strictly reverses the required comparison for both degrees.",
+      "quantifiers": "For every admissible threshold, common action density, and pair of states, the conclusion covers both Boolean degrees.",
+      "scope_and_credit": "Ivo D. Dinov posed the minimum clause. Trureturing formalized the refutation of the necessary two-degree specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The action restriction assigns measure zero to the zero-action boundary.",
+      "clause": "angle-and-action-reference-measure",
+      "conclusion": "Phase-uniform densities use the product of the two angle lengths as the normalization.",
+      "definitions": "The angle circle has full-turn length. The action measure is restricted Lebesgue measure on the positive half-axis.",
+      "dependencies": "Lemma 2.3 identifies Cartesian volume with angle length and action Lebesgue measure. Theorem 3.21 uses angle-length normalization.",
+      "hypotheses": "The two-state realization uses the product of these reference measures for pullbacks and entropy.",
+      "nonvacuity": "Both archived states are realized against this product measure with positive action coordinates.",
+      "quantifiers": "Each of the two angle and action pairs uses the same reference measure.",
+      "scope_and_credit": "The local declaration supplies Dinov’s positive-period angle measure wherever the frozen target uses it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At density zero the integrand is zero, and integrability gives a finite entropy value.",
+      "clause": "differential-entropy",
+      "conclusion": "The resulting real value is the one compared to the common entropy floor.",
+      "definitions": "Differential entropy is the negative Cartesian Lebesgue integral of the density times its logarithm.",
+      "dependencies": "The calculation in Lemma 3.1 uses this sign convention and Conjecture 3.22 constrains this entropy from below.",
+      "hypotheses": "State admissibility includes integrability of the Cartesian density-log-density integrand.",
+      "nonvacuity": "The archived pair satisfies the same finite entropy lower bound using this definition.",
+      "quantifiers": "The same definition computes the entropy of each of the two candidate states.",
+      "scope_and_credit": "This is the differential entropy used in Dinov’s variational conditions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "305a46645bfb6822f710d73ea42d4906ce1ac52d3ce55d79af1cf3f4f278dc73",
+  "repository": "lean4human/L4H-20261210-071440-550F-DinovEquipartitionDualityTwoDofMinimum",
+  "reviewer_operation": "site-review-EZKgjd3YRxSWlFOVsu9Rjj-uI98944_TDFVtUfpJMYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Dinov’s Conjecture 3.22 on page 13 explicitly poses the minimum in its second clause. The frozen proposition registers its two-degree case with a product action marginal. The paired manuscript and Lean anchors account for the action–angle chart, admissible Cartesian states, integrable entropy with coordinate equality and law transport, both realizations of the joint action law, product and uniformity assumptions for the comparator, the shared entropy floor, and the two covariance comparisons. The source’s entropy-maximization, saturation-uniqueness and semigroup clauses have separate source coordinates. The fixed refutation certifies one feasible pair and strictly reverses both comparisons.",
+  "source_digest": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35",
+  "target_id": "proposition"
+}

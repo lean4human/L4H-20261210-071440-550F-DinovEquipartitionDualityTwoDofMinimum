@@ -24,6 +24,30 @@
           "value": "此题检验在固定作用量分布、两态满足同一熵下界时，相位均分能否使两个自由度各自的协方差椭圆面积尺度达到最小。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-action chart excludes null Cartesian coordinate sets. The entropy convention permits zero density values and the two comparisons allow equality.",
+        "correspondence": {
+          "conclusion": "The uncertainty of the phase-uniform comparator is at most the uncertainty of the other state for each of the two degrees of freedom.",
+          "correspondence": "The paired anchors cover the chart, admissibility, entropy and law transport, action marginals, product comparator, shared floor, covariance and the two inequalities.",
+          "definitions": "Lemma 2.3 and Definition 2.4 give the action–angle realization and conditional phase uniformity. Theorem 3.16 gives the determinant formula for the actual covariance area scale.",
+          "hypotheses": "Both realized states have the same joint action marginal and meet the same entropy floor. The comparator has uniform phases and the common action density factors into probability densities.",
+          "reviewer": "site-review-EZKgjd3YRxSWlFOVsu9Rjj-uI98944_TDFVtUfpJMYI",
+          "scope": "The quantified comparison covers the minimum clause in two degrees with product actions. The source separately asks about entropy maximization, saturation uniqueness and the semigroup fixed point.",
+          "source_statement": "The target takes the two-degree case with a product action marginal of the explicit minimum assertion in Dinov’s Conjecture 3.22, section 3.5, page 13."
+        },
+        "dependencies": "The target uses Mathlib density measures, angle-circle measures, integrals, covariance and matrix determinants. A separate proof file cites the fixed upstream refutation.",
+        "domains": "The Cartesian domain has two real coordinate pairs. Each torus angle has full-turn length and each action is positive. The threshold is real.",
+        "evidence": {
+          "audit_sha256": "88ee81ea4cefc16074539897bd699315e6ded6009cd530733c8a2ff95dcd45bd",
+          "owner_pull_request": 2,
+          "proposal_sha256": "305a46645bfb6822f710d73ea42d4906ce1ac52d3ce55d79af1cf3f4f278dc73"
+        },
+        "nonvacuity": "The archived refutation supplies two admissible states with common product exponential actions and entropy at least zero including the phase-uniform comparator.",
+        "preparer": "site-publication-703751168c6c58a4bcee0da38d93635f74c16dd1",
+        "reviewer": "site-review-EZKgjd3YRxSWlFOVsu9Rjj-uI98944_TDFVtUfpJMYI",
+        "source_sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35",
+        "target_digest": "c05250feb63a807e6b63bd8cf5bbd381d7c59584fd48edbd2884437196a6078c"
+      },
       "source": {
         "authors": [
           "Ivo D. Dinov"
@@ -34,7 +58,7 @@
         "revision": "703751168c6c58a4bcee0da38d93635f74c16dd1",
         "sha256": "0f75a698fab53abc67d314440e6d91e2e2129c9651bb251e55612c59d7342c35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c05250feb63a807e6b63bd8cf5bbd381d7c59584fd48edbd2884437196a6078c"
     }
   }
